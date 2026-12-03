@@ -5,11 +5,10 @@ export(CreateTable.Counter)
 export(CreateTable.TableCheck)
 export(DataFrameToHtmlTable)
 export(MessageToHtml)
-export(RunAutonomousApp)
 export(StartFredaApp)
-export(Widget.DataSetCheck)
-export(Widget.RefinementReport)
-export(Widget.ServerExplorer)
+export(ds.Widget.DataSetCheck)
+export(ds.Widget.RefinementReport)
+export(ds.Widget.ServerExplorer)
 import(assertthat)
 import(dplyr)
 import(purrr)
@@ -38,12 +37,15 @@ importFrom(dsFredaClient,
   ds.GetFrequencyTable,
   ds.GetObjectMetaData,
   ds.GetObjectStatus,
+  ds.GetRefinementReport,
   ds.GetSampleStatistics,
   ds.GetTTEModel,
   ds.GetTableCheck,
   ds.JoinTables,
   ds.MakeList,
   ds.MutateTable,
+  ds.PrepareSourceData,
+  ds.RefineData,
   ggTheme,
   gtTheme
 )
