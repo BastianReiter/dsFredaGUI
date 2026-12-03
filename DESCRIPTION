@@ -18,6 +18,7 @@ Imports:
     dsFredaClient,
     DSI,
     DT,
+    FredaGUI,
     gt (>= 0.10.1),
     httpuv,
     magrittr,
@@ -40,5 +41,6 @@ LazyData: true
 Remotes: 
     github::BastianReiter/dsCCPhosClient,
     github::BastianReiter/dsFredaClient,
+    github::BastianReiter/FredaGUI,
     github::kcuilla/reactablefmtr
 Config/roxygen2/version: 8.1.0

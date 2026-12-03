@@ -1,5 +1,5 @@
 
-#' Widget.ServerExplorer
+#' ds.Widget.ServerExplorer
 #'
 #' Launch Module \code{ModServerExplorer} as a Shiny app in a background process so it runs independently from hosting R session.
 #'
@@ -16,18 +16,18 @@
 #'
 #' @author Bastian Reiter
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Widget.ServerExplorer <- function(#--- Arguments for app itself ---
-                                  ServerSpecifications = NULL,
-                                  ServerWorkspaceInfo = NULL,
-                                  ExplorationData = NULL,
-                                  DSConnections = NULL,
-                                  #--- Arguments for app wrapper ---
-                                  EnableLiveConnection = FALSE,
-                                  EndProcessWhenClosingApp = TRUE,
-                                  RunAutonomously = FALSE,
-                                  RunInViewer = FALSE,
-                                  UseVirtualConnections = FALSE,
-                                  ...)
+ds.Widget.ServerExplorer <- function(#--- Arguments for app itself ---
+                                     ServerSpecifications = NULL,
+                                     ServerWorkspaceInfo = NULL,
+                                     ExplorationData = NULL,
+                                     DSConnections = NULL,
+                                     #--- Arguments for app wrapper ---
+                                     EnableLiveConnection = FALSE,
+                                     EndProcessWhenClosingApp = TRUE,
+                                     RunAutonomously = FALSE,
+                                     RunInViewer = FALSE,
+                                     UseVirtualConnections = FALSE,
+                                     ...)
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 {
   # --- For Testing Purposes ---
@@ -147,9 +147,9 @@ Widget.ServerExplorer <- function(#--- Arguments for app itself ---
   # Either use FredaGUI::RunAutonomousApp() to run the app in a separate background process or run it in the hosting session
   if (RunAutonomously == TRUE)
   {
-      RunAutonomousApp(ShinyAppInitFunction = InitFunction,
-                       AppArguments = list(...),
-                       RunInViewer = RunInViewer)
+      FredaGUI::RunAutonomousApp(ShinyAppInitFunction = InitFunction,
+                                 AppArguments = list(...),
+                                 RunInViewer = RunInViewer)
   } else {
 
       # This returns the app itself
