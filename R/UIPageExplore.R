@@ -12,7 +12,7 @@ UIPageExplore <- function()
 
       div(style = "height: 26em;",
 
-          Mod.ServerExplorer.UI("Explore-ServerExplorer")),
+          Mod.SiteExplorer.UI("Explore-SiteExplorer")),
 
 
       #-----------------------------------------------------------------------

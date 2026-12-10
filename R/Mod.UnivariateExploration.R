@@ -151,8 +151,8 @@ Mod.UnivariateExploration.Server <- function(id,
 
 
                   # output$TestMonitor <- renderText({
-                  #                                     #req(session$userData$ServerWorkspaceInfo())
-                  #                                     #paste(names(session$userData$ServerWorkspaceInfo()), collapse = ", ")
+                  #                                     #req(session$userData$SiteWorkspaceInfo())
+                  #                                     #paste(names(session$userData$SiteWorkspaceInfo()), collapse = ", ")
                   #                                     # paste(
                   #                                     #   paste(names(session$userData$ExplorationData), collapse = ", "),
                   #                                     #   paste(names(session$userData$ExplorationData[[ObjectSelection$Object()]]), collapse = ", "),
@@ -200,7 +200,7 @@ Mod.UnivariateExploration.Server <- function(id,
 
                                                         CurrentExplorationData <- NULL
 
-                                                        # Check if there is pre-collected exploration data (as used in ServerExplorer Widget)
+                                                        # Check if there is pre-collected exploration data (as used in SiteExplorer Widget)
                                                         if (!is.null(session$userData$ExplorationData) &&
                                                               !is.null(session$userData$ExplorationData[[ObjectSelection$Object()]]) &&
                                                               !is.null(session$userData$ExplorationData[[ObjectSelection$Object()]][[ObjectSelection$Element()]]))
@@ -239,7 +239,7 @@ Mod.UnivariateExploration.Server <- function(id,
 
                   # Reactive expression containing type of selected feature ('character', 'numeric', ...)
                   FeatureType <- reactive({ req(FeatureExplorationData())
-                                            filter(FeatureExplorationData()$FeatureInfo, Server == "All")$DataType })
+                                            filter(FeatureExplorationData()$FeatureInfo, Site == "All")$DataType })
 
                   Statistics <- reactive({  req(FeatureExplorationData())
                                             FeatureExplorationData()$Statistics })
@@ -300,13 +300,13 @@ Mod.UnivariateExploration.Server <- function(id,
                                                             {
                                                                 # Format relative frequency values as percentages in brackets for table displaying purposes
                                                                 RelativeFrequencies <- Statistics()$RelativeFrequencies %>%
-                                                                                            mutate(across(-Server, ~ paste0("(", round(.x * 100, 0), "%)")))
+                                                                                            mutate(across(-Site, ~ paste0("(", round(.x * 100, 0), "%)")))
 
                                                                 # Restructure table data for displaying purposes ('AbsoluteFrequency (RelativeFrequency %)')
                                                                 TableData <- Statistics()$AbsoluteFrequencies %>%
                                                                                   mutate(across(everything(), as.character)) %>%
                                                                                   bind_rows(RelativeFrequencies) %>%
-                                                                                  group_by(Server) %>%
+                                                                                  group_by(Site) %>%
                                                                                       summarize(across(everything(), ~ paste0(.x, collapse = "  ")))
                                                             }
 
@@ -329,7 +329,7 @@ Mod.UnivariateExploration.Server <- function(id,
                                                             if (FeatureType() %in% c("double", "integer", "numeric"))
                                                             {
                                                                 Table <- Table %>%
-                                                                            DT::formatRound(names(Statistics())[!(names(Statistics()) %in% c("Server", "N"))],      # Apply formatting to all columns except 'Server' and 'N'
+                                                                            DT::formatRound(names(Statistics())[!(names(Statistics()) %in% c("Site", "N"))],      # Apply formatting to all columns except 'Site' and 'N'
                                                                                             digits = 2)
                                                             }
 
@@ -353,15 +353,15 @@ Mod.UnivariateExploration.Server <- function(id,
                                                           if (FeatureType() %in% c("character", "logical"))
                                                           {
                                                               PlotData <- Statistics()$AbsoluteFrequencies %>%
-                                                                              pivot_longer(cols = -Server,
+                                                                              pivot_longer(cols = -Site,
                                                                                            names_to = "Value",
                                                                                            values_to = "AbsoluteFrequency") %>%
-                                                                              filter(Server != "All")
+                                                                              filter(Site != "All")
 
                                                               Plot <- dsFredaClient::MakeColumnPlot(DataFrame = PlotData,
                                                                                                     XFeature = Value,
                                                                                                     YFeature = AbsoluteFrequency,
-                                                                                                    GroupingFeature = Server)
+                                                                                                    GroupingFeature = Site)
 
 
                                                               # Plot <- plotly::plot_ly(data = as.data.frame(Statistics()$AbsoluteFrequencies),      # Must be a data.frame, not a tibble!
@@ -412,9 +412,9 @@ Mod.UnivariateExploration.Server <- function(id,
                   #               output$StatisticsPlot <- renderPlot({ dsCCPhosClient::MakeBoxPlot(SampleStatistics = SampleStatistics,
                   #                                                                                 AxisTitle_y = "Patient age at diagnosis",
                   #                                                                                 FillPalette = c("All" = CCPhosColors$MediumGrey,
-                  #                                                                                                 "ServerA" = CCPhosColors$Primary,
-                  #                                                                                                 "ServerB" = CCPhosColors$Secondary,
-                  #                                                                                                 "ServerC" = CCPhosColors$Tertiary)) })
+                  #                                                                                                 "SiteA" = CCPhosColors$Primary,
+                  #                                                                                                 "SiteB" = CCPhosColors$Secondary,
+                  #                                                                                                 "SiteC" = CCPhosColors$Tertiary)) })
                   #           # }
                   #           # else
                   #           # {

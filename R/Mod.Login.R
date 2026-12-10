@@ -49,9 +49,9 @@ Mod.Login.UI <- function(id)
                                          button_label = "Open file",
                                          accept = c(".csv")),
 
-              DataEditR::dataOutputUI(ns("ServerSpecificationsSave")),
+              DataEditR::dataOutputUI(ns("SiteSpecificationsSave")),
 
-              DataEditR::dataEditUI(ns("ServerSpecificationsTable")),
+              DataEditR::dataEditUI(ns("SiteSpecificationsTable")),
 
               br(),
 
@@ -88,13 +88,13 @@ Mod.Login.UI <- function(id)
               div(class = "fields",
 
                   div(class = "field",
-                      tags$label("Number of virtual servers"),
-                      shiny.semantic::text_input(ns("NumberOfServers"),
+                      tags$label("Number of virtual sites"),
+                      shiny.semantic::text_input(ns("NumberOfSites"),
                                                  value = "3")),
 
                   div(class = "field",
-                      tags$label("Number of patients per server"),
-                      shiny.semantic::text_input(ns("NumberOfPatientsPerServer"),
+                      tags$label("Number of patients per site"),
+                      shiny.semantic::text_input(ns("NumberOfPatientsPerSite"),
                                                  value = "1000"))),
 
               shiny.semantic::action_button(ns("ButtonLoginVirtual"),
@@ -126,20 +126,20 @@ Mod.Login.Server <- function(id)
                   # --- Server logic real CCP connection ---
 
                   # Create a reactive expression containing a data frame read from an uploaded csv-file if provided
-                  ServerSpecifications.InputData <- reactive({ FilePath <- input$FileInput$datapath
-                                                               if (is.null(FilePath)) { return(dsCCPhosClient::ServerSpecifications) }
+                  SiteSpecifications.InputData <- reactive({ FilePath <- input$FileInput$datapath
+                                                               if (is.null(FilePath)) { return(dsCCPhosClient::SiteSpecifications) }
                                                                else { return(read.csv(file = FilePath)) } })
 
                   # Create a reactive value containing data in the specification's table (initially fed with optional input and then optionally edited)
-                  ServerSpecifications.EditData <- DataEditR::dataEditServer(id = "ServerSpecificationsTable",
-                                                                             data = ServerSpecifications.InputData,
-                                                                             col_names = c("Server name", "Server URL", "Project name", "Token"),
+                  SiteSpecifications.EditData <- DataEditR::dataEditServer(id = "SiteSpecificationsTable",
+                                                                             data = SiteSpecifications.InputData,
+                                                                             col_names = c("Site name", "Site URL", "Project name", "Token"),
                                                                              col_stretch = TRUE,
                                                                              col_options = list(Token = "password"))
 
                   # Determine file-saving functionality
-                  DataEditR::dataOutputServer(id = "ServerSpecificationsSave",
-                                              data = ServerSpecifications.EditData,
+                  DataEditR::dataOutputServer(id = "SiteSpecificationsSave",
+                                              data = SiteSpecifications.EditData,
                                               write_fun = "write.csv",
                                               write_args = list(row.names = FALSE))   # Don't write row names in csv-file
 
@@ -147,19 +147,19 @@ Mod.Login.Server <- function(id)
                   observe({ WaiterScreen$show()
                             on.exit({ WaiterScreen$hide() })
 
-                            # Assign Server Specifications (CCP credentials and project names) to session$userData according to input table
-                            session$userData$ServerSpecifications(ServerSpecifications.EditData())
+                            # Assign Site Specifications (CCP credentials and project names) to session$userData according to input table
+                            session$userData$SiteSpecifications(SiteSpecifications.EditData())
 
                             # Trigger dsCCPhosClient::ConnectToCCP() ...
-                            Connections <- dsCCPhosClient::ConnectToCCP(ServerSpecifications = session$userData$ServerSpecifications())
+                            Connections <- dsCCPhosClient::ConnectToCCP(SiteSpecifications = session$userData$SiteSpecifications())
 
                             # ... and assign return to session$userData
                             session$userData$DSConnections(Connections)
 
                             # Initiate 'Checkpoints' data frame ...
-                            Checkpoints <- session$userData$ServerSpecifications() %>%
-                                                select(ServerName) %>%
-                                                mutate(ConnectionStatus = case_when(ServerName %in% names(session$userData$DSConnections()) ~ "green",
+                            Checkpoints <- session$userData$SiteSpecifications() %>%
+                                                select(SiteName) %>%
+                                                mutate(ConnectionStatus = case_when(SiteName %in% names(session$userData$DSConnections()) ~ "green",
                                                                                     TRUE ~ "red"))
 
                             # ... and assign it to session$userData object
@@ -176,22 +176,22 @@ Mod.Login.Server <- function(id)
 
                             # Trigger function that returns connections object
                             Connections <- dsCCPhosClient::ConnectToVirtualCCP(CCPTestData = session$userData$TestData,
-                                                                               NumberOfServers = as.integer(input$NumberOfServers),
-                                                                               NumberOfPatientsPerServer = as.integer(input$NumberOfPatientsPerServer))
+                                                                               NumberOfSites = as.integer(input$NumberOfSites),
+                                                                               NumberOfPatientsPerSite = as.integer(input$NumberOfPatientsPerSite))
 
                             # Assign connections to session$userData object
                             session$userData$DSConnections(Connections)
 
-                            # Assign virtual server specifications to session$userData object
-                            session$userData$ServerSpecifications(data.frame(ServerName = names(Connections),
+                            # Assign virtual Site specifications to session$userData object
+                            session$userData$SiteSpecifications(data.frame(SiteName = names(Connections),
                                                                              URL = "Virtual",
                                                                              ProjectName = "Virtual",
                                                                              Token = "Virtual"))
 
                             # Initiate 'Checkpoints' data frame ...
-                            Checkpoints <- session$userData$ServerSpecifications() %>%
-                                                select(ServerName) %>%
-                                                mutate(CheckConnection = case_when(ServerName %in% names(session$userData$DSConnections()) ~ "green",
+                            Checkpoints <- session$userData$SiteSpecifications() %>%
+                                                select(SiteName) %>%
+                                                mutate(CheckConnection = case_when(SiteName %in% names(session$userData$DSConnections()) ~ "green",
                                                                                    TRUE ~ "red"))
 
                             # ... and assign it to session$userData object

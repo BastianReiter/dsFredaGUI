@@ -1,10 +1,10 @@
 
-#' ds.Widget.ServerExplorer
+#' ds.Widget.SiteExplorer
 #'
-#' Launch Module \code{ModServerExplorer} as a Shiny app in a background process so it runs independently from hosting R session.
+#' Launch Module \code{ModSiteExplorer} as a Shiny app in a background process so it runs independently from hosting R session.
 #'
-#' @param ServerSpecifications \code{data.frame} containing credentials for login
-#' @param ServerWorkspaceInfo \code{list} containing the previously obtained results of \code{dsFredaClient::GetServerWorkspaceInfo()}. Default is \code{NULL}, which means these info data are obtained by the app itself.
+#' @param SiteSpecifications \code{data.frame} containing credentials for login
+#' @param SiteWorkspaceInfo \code{list} containing the previously obtained results of \code{dsFredaClient::GetSiteWorkspaceInfo()}. Default is \code{NULL}, which means these info data are obtained by the app itself.
 #' @param DSConnections \code{list} of \code{DSConnection} objects
 #' @param RunAutonomously \code{logical} indicating whether the Shiny app is hosted by a background process (default) available as a URL via web browsers or - if set to \code{FALSE} - is hosted by the current running R session.
 #' @param RunInViewer \code{logical} indicating whether the Shiny app should be run in the RStudio Viewer pane (Default: \code{FALSE})
@@ -16,9 +16,9 @@
 #'
 #' @author Bastian Reiter
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-ds.Widget.ServerExplorer <- function(#--- Arguments for app itself ---
-                                     ServerSpecifications = NULL,
-                                     ServerWorkspaceInfo = NULL,
+ds.Widget.SiteExplorer <- function(#--- Arguments for app itself ---
+                                     SiteSpecifications = NULL,
+                                     SiteWorkspaceInfo = NULL,
                                      ExplorationData = NULL,
                                      DSConnections = NULL,
                                      #--- Arguments for app wrapper ---
@@ -32,15 +32,15 @@ ds.Widget.ServerExplorer <- function(#--- Arguments for app itself ---
 {
   # --- For Testing Purposes ---
   # DSConnections <- CCPConnections
-  # ServerWorkspaceInfo <- dsFredaClient::GetServerWorkspaceInfo(DSConnections = DSConnections)
+  # SiteWorkspaceInfo <- dsFredaClient::GetSiteWorkspaceInfo(DSConnections = DSConnections)
 
   # --- Argument Validation ---
   assert_that(is.logical(EndProcessWhenClosingApp),
               is.logical(RunAutonomously),
               is.logical(RunInViewer))
 
-  if (!is.null(ServerSpecifications)) assert_that(is.data.frame(ServerSpecifications))
-  if (!is.null(ServerWorkspaceInfo)) assert_that(is.list(ServerWorkspaceInfo))
+  if (!is.null(SiteSpecifications)) assert_that(is.data.frame(SiteSpecifications))
+  if (!is.null(SiteWorkspaceInfo)) assert_that(is.list(SiteWorkspaceInfo))
   if (!is.null(ExplorationData)) assert_that(is.list(ExplorationData))
 
   # Check validity of 'DSConnections' or find them programmatically if none are passed
@@ -52,8 +52,8 @@ ds.Widget.ServerExplorer <- function(#--- Arguments for app itself ---
   if (UseVirtualConnections == TRUE) { EnableLiveConnection == FALSE }
   if (EnableLiveConnection == TRUE) { DSConnections <- NULL }
 
-  # If no 'ServerWorkspaceInfo' object is passed, get it programmatically
-  if (is.null(ServerWorkspaceInfo) && EnableLiveConnection == FALSE) { ServerWorkspaceInfo <- dsFredaClient::GetServerWorkspaceInfo(DSConnections = DSConnections) }
+  # If no 'SiteWorkspaceInfo' object is passed, get it programmatically
+  if (is.null(SiteWorkspaceInfo) && EnableLiveConnection == FALSE) { SiteWorkspaceInfo <- dsFredaClient::GetSiteWorkspaceInfo(DSConnections = DSConnections) }
 
 #-------------------------------------------------------------------------------
 
@@ -71,11 +71,11 @@ ds.Widget.ServerExplorer <- function(#--- Arguments for app itself ---
           Layout <- function(ns)
           {
               div(h4(class = "ui dividing header",
-                  "Server Explorer"),
+                  "Site Explorer"),
 
                   div(style = "height: 40em;",
 
-                      Mod.ServerExplorer.UI(ns("ServerExplorer"))),
+                      Mod.SiteExplorer.UI(ns("SiteExplorer"))),
 
                   div(class = "ui divider"),
 
@@ -83,8 +83,8 @@ ds.Widget.ServerExplorer <- function(#--- Arguments for app itself ---
            }
 
            # Call Widget frame module UI and pass widget-specific UI layout
-           Mod.Widget.UI(id = "ServerExplorerWidget",
-                         Title = "FREDA Server Explorer",
+           Mod.Widget.UI(id = "SiteExplorerWidget",
+                         Title = "FREDA Site Explorer",
                          WidgetMainUI = Layout)
       }
 
@@ -102,18 +102,18 @@ ds.Widget.ServerExplorer <- function(#--- Arguments for app itself ---
           # Initialize global objects
           session$userData$DSConnections <- reactiveVal(NULL)
           session$userData$ExplorationData <- NULL
-          session$userData$ServerSpecifications <- reactiveVal(NULL)
-          session$userData$ServerWorkspaceInfo <- reactiveVal(NULL)
+          session$userData$SiteSpecifications <- reactiveVal(NULL)
+          session$userData$SiteWorkspaceInfo <- reactiveVal(NULL)
 
-          # output$TestMonitor <- renderText({  req(session$userData$ServerWorkspaceInfo())
-          #                                     paste0(names(session$userData$ServerWorkspaceInfo()), collapse = ", ") })
+          # output$TestMonitor <- renderText({  req(session$userData$SiteWorkspaceInfo())
+          #                                     paste0(names(session$userData$SiteWorkspaceInfo()), collapse = ", ") })
 
           # 'ModInitialize' assigns content to session$userData objects at app start
           Mod.Initialize(id = "Initialize",
                          DSConnections = DSConnections,
                          ExplorationData = ExplorationData,
-                         ServerSpecifications = ServerSpecifications,
-                         ServerWorkspaceInfo = ServerWorkspaceInfo)
+                         SiteSpecifications = SiteSpecifications,
+                         SiteWorkspaceInfo = SiteWorkspaceInfo)
 
           #---------------------------------------------------------------------
 
@@ -121,7 +121,7 @@ ds.Widget.ServerExplorer <- function(#--- Arguments for app itself ---
           WidgetServerLogic <- function(session)
                                {
                                   # The called module returns a list of reactive values...
-                                  Selection <- Mod.ServerExplorer.Server(id = "ServerExplorer")
+                                  Selection <- Mod.SiteExplorer.Server(id = "SiteExplorer")
                                   # ... that is passed to another module
                                   Mod.UnivariateExploration.Server(id = "UnivariateExploration",
                                                                    Selection)

@@ -11,8 +11,8 @@ StartFredaApp(
   EDSCheckData = NULL,
   RefinementReport = NULL,
   DSConnections = NULL,
-  ServerSpecifications = NULL,
-  ServerWorkspaceInfo = NULL,
+  SiteSpecifications = NULL,
+  SiteWorkspaceInfo = NULL,
   EndProcessWhenClosingApp = TRUE,
   RunAutonomously = FALSE,
   RunInViewer = FALSE,
@@ -28,7 +28,7 @@ StartFredaApp(
 
 \item{DSConnections}{\code{list} of \code{DSConnection} objects}
 
-\item{ServerSpecifications}{\code{data.frame}}
+\item{SiteSpecifications}{\code{data.frame}}
 }
 \description{
 Launch Shiny app

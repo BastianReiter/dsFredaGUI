@@ -17,8 +17,8 @@ Mod.Initialize <- function(id,
                            DSConnections = NULL,
                            ExplorationData = NULL,
                            SDSCheckData = NULL,
-                           ServerSpecifications = NULL,
-                           ServerWorkspaceInfo = NULL)
+                           SiteSpecifications = NULL,
+                           SiteWorkspaceInfo = NULL)
 #-------------------------------------------------------------------------------
 {
   moduleServer(id,
@@ -38,9 +38,9 @@ Mod.Initialize <- function(id,
 
                   if (!is.null(SDSCheckData)) { session$userData$SDSCheckData(SDSCheckData) }
 
-                  if (!is.null(ServerSpecifications)) { session$userData$ServerSpecifications(ServerSpecifications)
-                  } else if (!is.null(session$userData$ServerSpecifications)) { session$userData$ServerSpecifications(as.data.frame(dsCCPhosClient::ServerSpecifications)) }
+                  if (!is.null(SiteSpecifications)) { session$userData$SiteSpecifications(SiteSpecifications)
+                  } else if (!is.null(session$userData$SiteSpecifications)) { session$userData$SiteSpecifications(as.data.frame(dsCCPhosClient::SiteSpecifications)) }
 
-                  if (!is.null(ServerWorkspaceInfo)) { session$userData$ServerWorkspaceInfo(ServerWorkspaceInfo) }
+                  if (!is.null(SiteWorkspaceInfo)) { session$userData$SiteWorkspaceInfo(SiteWorkspaceInfo) }
                })
 }
