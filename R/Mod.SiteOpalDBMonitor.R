@@ -1,6 +1,6 @@
 
 
-# --- MODULE: ServerOpalDBMonitor ---
+# --- MODULE: SiteOpalDBMonitor ---
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Module UI component
@@ -8,17 +8,17 @@
 
 #' @noRd
 #-------------------------------------------------------------------------------
-Mod.ServerOpalDBMonitor.UI <- function(id)
+Mod.SiteOpalDBMonitor.UI <- function(id)
 #-------------------------------------------------------------------------------
 {
   ns <- NS(id)
 
-  div(id = ns("ServerOpalDBMonitorContainer"),
+  div(id = ns("SiteOpalDBMonitorContainer"),
       #class = "ui scrollable segment",
       style = "height: 100%;
                overflow: auto;",
 
-      uiOutput(outputId = ns("ServerOpalDBMonitor")))
+      uiOutput(outputId = ns("SiteOpalDBMonitor")))
 }
 
 
@@ -29,16 +29,16 @@ Mod.ServerOpalDBMonitor.UI <- function(id)
 
 #' @noRd
 #-------------------------------------------------------------------------------
-Mod.ServerOpalDBMonitor.Server <- function(id)
+Mod.SiteOpalDBMonitor.Server <- function(id)
 #-------------------------------------------------------------------------------
 {
   moduleServer(id,
                function(input, output, session)
                {
-                  output$ServerOpalDBMonitor <- renderUI({  req(session$userData$ServerOpalDBInfo())
+                  output$SiteOpalDBMonitor <- renderUI({  req(session$userData$SiteOpalDBInfo())
 
                                                             # Modify table data
-                                                            TableData <- session$userData$ServerOpalDBInfo() %>%
+                                                            TableData <- session$userData$SiteOpalDBInfo() %>%
                                                                               select(-CheckOpalTableAvailability)
 
                                                             if (!is.null(TableData))

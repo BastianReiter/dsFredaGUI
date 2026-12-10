@@ -15,8 +15,8 @@ MainServerComponent <- function(TestData = NULL,
                                 EDSCheckData = NULL,
                                 RefinementReport = NULL,
                                 DSConnections = NULL,
-                                ServerSpecifications = NULL,
-                                ServerWorkspaceInfo = NULL)
+                                SiteSpecifications = NULL,
+                                SiteWorkspaceInfo = NULL)
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 {
   # Main server function
@@ -39,9 +39,9 @@ MainServerComponent <- function(TestData = NULL,
     session$userData$RefinementReport <- reactiveVal(NULL)
     session$userData$DSConnections <- reactiveVal(NULL)
     session$userData$SDSCheckData <- reactiveVal(NULL)
-    session$userData$ServerOpalDBInfo <- reactiveVal(NULL)
-    session$userData$ServerSpecifications <- reactiveVal(NULL)
-    session$userData$ServerWorkspaceInfo <- reactiveVal(NULL)
+    session$userData$SiteOpalDBInfo <- reactiveVal(NULL)
+    session$userData$SiteSpecifications <- reactiveVal(NULL)
+    session$userData$SiteWorkspaceInfo <- reactiveVal(NULL)
 
     session$userData$TestData <- NULL
 
@@ -55,8 +55,8 @@ MainServerComponent <- function(TestData = NULL,
                    RefinementReport = RefinementReport,
                    DSConnections = DSConnections,
                    SDSCheckData = SDSCheckData,
-                   ServerSpecifications = ServerSpecifications,
-                   ServerWorkspaceInfo = ServerWorkspaceInfo)
+                   SiteSpecifications = SiteSpecifications,
+                   SiteWorkspaceInfo = SiteWorkspaceInfo)
 
 
     # Initialize menu behavior
@@ -112,8 +112,8 @@ MainServerComponent <- function(TestData = NULL,
 
     # For testing purposes: Arbitrary text monitor element
     output$TestMonitor <- renderText({
-                                        #req(session$userData$ServerSpecifications())
-                                        #paste(names(session$userData$ServerSpecifications()), collapse = ", ")
+                                        #req(session$userData$SiteSpecifications())
+                                        #paste(names(session$userData$SiteSpecifications()), collapse = ", ")
 
                                      })
 
@@ -135,7 +135,7 @@ MainServerComponent <- function(TestData = NULL,
     # --- Set up processing steps feedback ---
 
     StatusConnected <- reactiveVal(FALSE)
-    StatusServerRequirementsChecked <- Mod.ProcessingTerminal.Server(id = "CheckServerRequirements")
+    StatusSiteRequirementsChecked <- Mod.ProcessingTerminal.Server(id = "CheckSiteRequirements")
     StatusDataLoaded <- Mod.ProcessingTerminal.Server(id = "LoadData")
     StatusDataRefined <- Mod.ProcessingTerminal.Server(id = "RefineData")
     StatusDataEnriched <- Mod.ProcessingTerminal.Server(id = "EnrichData")
@@ -146,14 +146,14 @@ MainServerComponent <- function(TestData = NULL,
               else { StatusConnected(FALSE) } })
 
 
-    # --- Call module: Server Checkpoints ---
+    # --- Call module: Site Checkpoints ---
     Mod.Checkpoints.Server("Checkpoints")
 
-    # --- Call module: Server Opal DB Monitor ---
-    Mod.ServerOpalDBMonitor.Server("ServerOpalDBMonitor")
+    # --- Call module: Site Opal DB Monitor ---
+    Mod.SiteOpalDBMonitor.Server("ServerOpalDBMonitor")
 
-    # --- Call module: Server Explorer ---
-    Mod.ServerExplorer.Server("Prepare-ServerExplorer")
+    # --- Call module: Site Explorer ---
+    Mod.SiteExplorer.Server("Prepare-SiteExplorer")
 
     # --- Call modules: DataSet Monitors ---
     Mod.DataSetCheck.Server("SDSCheck", DataSetCheckData = session$userData$SDSCheckData)
@@ -199,7 +199,7 @@ MainServerComponent <- function(TestData = NULL,
         #                  expr = { shinyjs::toggleCssClass(selector = paste0("#", StepID, " > div"), class = "StepHover") })
         #
         # shinyjs::onclick(id = StepID,
-        #                  expr = { if (StepID == "Step_CheckServerRequirements") { SelectedProcessingStep("CheckServerRequirements") }
+        #                  expr = { if (StepID == "Step_CheckSiteRequirements") { SelectedProcessingStep("CheckSiteRequirements") }
         #                           if (StepID == "Step_LoadData") { SelectedProcessingStep("LoadData") }
         #                           if (StepID == "Step_RefineData") { SelectedProcessingStep("RefineData") }
         #                           if (StepID == "Step_EnrichData") { SelectedProcessingStep("EnrichData") } })
@@ -240,7 +240,7 @@ MainServerComponent <- function(TestData = NULL,
 
             # Enable click event
             shinyjs::onclick(id = StepID,
-                             expr = { if (StepID == "Step_CheckServerRequirements") { SelectedProcessingStep("CheckServerRequirements") }
+                             expr = { if (StepID == "Step_CheckSiteRequirements") { SelectedProcessingStep("CheckSiteRequirements") }
                                       if (StepID == "Step_LoadData") { SelectedProcessingStep("LoadData") }
                                       if (StepID == "Step_RefineData") { SelectedProcessingStep("RefineData") }
                                       if (StepID == "Step_EnrichData") { SelectedProcessingStep("EnrichData") } })
@@ -296,8 +296,8 @@ MainServerComponent <- function(TestData = NULL,
     output$Step_Connect <- renderUI({ MakeStep(IconClass = "door open",
                                                HeaderText = "Connect to CCP") })
 
-    output$Step_CheckServerRequirements <- renderUI({ MakeStep(IconClass = "glasses",
-                                                               HeaderText = "Check server requirements") })
+    output$Step_CheckSiteRequirements <- renderUI({ MakeStep(IconClass = "glasses",
+                                                               HeaderText = "Check Site requirements") })
 
     output$Step_LoadData <- renderUI({ MakeStep(IconClass = "database",
                                                 HeaderText = "Load source data",
@@ -318,8 +318,8 @@ MainServerComponent <- function(TestData = NULL,
     # - Change Step appearance when selected
 
     observe({ shinyjs::toggleCssClass(class = "StepSelected",
-                                      selector = "#Step_CheckServerRequirements > div",
-                                      condition = (SelectedProcessingStep() == "CheckServerRequirements")) })
+                                      selector = "#Step_CheckSiteRequirements > div",
+                                      condition = (SelectedProcessingStep() == "CheckSiteRequirements")) })
 
     observe({ shinyjs::toggleCssClass(class = "StepSelected",
                                       selector = "#Step_LoadData > div",
@@ -337,7 +337,7 @@ MainServerComponent <- function(TestData = NULL,
     # Toggle visibility of terminals when selection of processing step occurs
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    observe({ if (SelectedProcessingStep() == "CheckServerRequirements") { ToggleTerminal("Terminal_CheckServerRequirements") }
+    observe({ if (SelectedProcessingStep() == "CheckSiteRequirements") { ToggleTerminal("Terminal_CheckSiteRequirements") }
               if (SelectedProcessingStep() == "LoadData") { ToggleTerminal("Terminal_LoadData") }
               if (SelectedProcessingStep() == "RefineData") { ToggleTerminal("Terminal_RefineData") }
               if (SelectedProcessingStep() == "EnrichData") { ToggleTerminal("Terminal_EnrichData") } }) %>% bindEvent(SelectedProcessingStep())
@@ -350,15 +350,15 @@ MainServerComponent <- function(TestData = NULL,
     observe({ ToggleStepCompletion(StepID = "Step_Connect",
                                    StepCompleted = StatusConnected(),
                                    IconClass = "door open")
-              ToggleStepState(StepID = "Step_CheckServerRequirements",
+              ToggleStepState(StepID = "Step_CheckSiteRequirements",
                               StepState = "Accessible") }) %>% bindEvent(StatusConnected())
 
 
-    observe({ ToggleStepCompletion(StepID = "Step_CheckServerRequirements",
-                                   StepCompleted = StatusServerRequirementsChecked(),
+    observe({ ToggleStepCompletion(StepID = "Step_CheckSiteRequirements",
+                                   StepCompleted = StatusSiteRequirementsChecked(),
                                    IconClass = "glasses")
               ToggleStepState(StepID = "Step_LoadData",
-                              StepState = "Accessible") }) %>% bindEvent(StatusServerRequirementsChecked())
+                              StepState = "Accessible") }) %>% bindEvent(StatusSiteRequirementsChecked())
 
 
     observe({ ToggleStepCompletion(StepID = "Step_LoadData",
@@ -382,7 +382,7 @@ MainServerComponent <- function(TestData = NULL,
 
 
     InitiateStepJS(StepID = "Step_Connect")
-    InitiateStepJS(StepID = "Step_CheckServerRequirements")
+    InitiateStepJS(StepID = "Step_CheckSiteRequirements")
     InitiateStepJS(StepID = "Step_LoadData")
     InitiateStepJS(StepID = "Step_RefineData")
     InitiateStepJS(StepID = "Step_EnrichData")
@@ -399,8 +399,8 @@ MainServerComponent <- function(TestData = NULL,
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-    # --- Call module: Server Workspace Monitor ---
-    Selection <- Mod.ServerExplorer.Server("Explore-ServerExplorer")
+    # --- Call module: Site Workspace Monitor ---
+    Selection <- Mod.SiteExplorer.Server("Explore-SiteExplorer")
     # SelectedObject <- Selection$Object
     # SelectedElement <- Selection$Element
 

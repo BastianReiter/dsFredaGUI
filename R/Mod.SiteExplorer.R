@@ -1,6 +1,6 @@
 
 
-# --- MODULE: ServerExplorer ---
+# --- MODULE: SiteExplorer ---
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Module UI component
@@ -8,12 +8,12 @@
 
 #' @noRd
 #-------------------------------------------------------------------------------
-Mod.ServerExplorer.UI <- function(id)
+Mod.SiteExplorer.UI <- function(id)
 #-------------------------------------------------------------------------------
 {
   ns <- NS(id)
 
-  div(id = ns("ServerExplorerContainer"),
+  div(id = ns("SiteExplorerContainer"),
       class = "ui segment",
       style = "height: 100%;
                margin: 0;",
@@ -21,8 +21,8 @@ Mod.ServerExplorer.UI <- function(id)
       div(shiny.semantic::button(ns("ByObjectButton"),
                                  label = "by Object",
                                  class = "ui left attached toggle button"),
-          shiny.semantic::button(ns("ByServerButton"),
-                                 label = "by Server",
+          shiny.semantic::button(ns("BySiteButton"),
+                                 label = "by Site",
                                  class = "ui right attached toggle button"),
           shiny.semantic::button(ns("UpdateButton"),
                                  label = "Update",
@@ -75,7 +75,7 @@ Mod.ServerExplorer.UI <- function(id)
 
 #' @noRd
 #-------------------------------------------------------------------------------
-Mod.ServerExplorer.Server <- function(id)
+Mod.SiteExplorer.Server <- function(id)
 #-------------------------------------------------------------------------------
 {
   moduleServer(id,
@@ -87,106 +87,106 @@ Mod.ServerExplorer.Server <- function(id)
                   LoadingOn <- function()
                   {
                       shinyjs::disable("ByObjectButton")
-                      shinyjs::disable("ByServerButton")
+                      shinyjs::disable("BySiteButton")
                       shinyjs::disable("UpdateButton")
                       WaiterScreen$show()
                   }
                   LoadingOff <- function()
                   {
                       shinyjs::enable("ByObjectButton")
-                      shinyjs::enable("ByServerButton")
+                      shinyjs::enable("BySiteButton")
                       shinyjs::enable("UpdateButton")
                       WaiterScreen$hide()
                   }
                   #---------------------------------------------------------
 
                   SelectedObjectName <- reactiveVal(NULL)
-                  SelectedServerName <- reactiveVal("All")
+                  SelectedSiteName <- reactiveVal("All")
                   PrimarySelectionCriterion <- reactiveVal("ByObject")
 
 
                   # output$TestMonitor <- renderText({
-                  #                                     #req(session$userData$ServerWorkspaceInfo())
-                  #                                     #paste(names(session$userData$ServerWorkspaceInfo()), collapse = ", ")
-                  #                                     SelectedServerName()
+                  #                                     #req(session$userData$SiteWorkspaceInfo())
+                  #                                     #paste(names(session$userData$SiteWorkspaceInfo()), collapse = ", ")
+                  #                                     SelectedSiteName()
                   #                                  })
 
 
-                  observe({ req(session$userData$ServerWorkspaceInfo())
+                  observe({ req(session$userData$SiteWorkspaceInfo())
                             req(session$userData$DSConnections())
 
                             # Assign loading behavior
                             LoadingOn()
                             on.exit(LoadingOff())
 
-                            # Trigger function GetServerWorkspaceInfo() and assign return to reactive value ServerWorkspaceInfo in session$userData
-                            InfoData <- SafeDS(dsFredaClient::GetServerWorkspaceInfo(DSConnections = session$userData$DSConnections()))
+                            # Trigger function GetSiteWorkspaceInfo() and assign return to reactive value SiteWorkspaceInfo in session$userData
+                            InfoData <- SafeDS(dsFredaClient::GetSiteWorkspaceInfo(DSConnections = session$userData$DSConnections()))
                             # ... handle possible errors ...
                             if (inherits(InfoData, "dsFail")) { ShowDSError(); return(NULL) }
-                            # ... and assign return (data.frame) to reactive value ServerWorkspaceInfo in session$userData
-                            session$userData$ServerWorkspaceInfo(InfoData)
+                            # ... and assign return (data.frame) to reactive value SiteWorkspaceInfo in session$userData
+                            session$userData$SiteWorkspaceInfo(InfoData)
 
                           }) %>%
                       bindEvent(input$UpdateButton)
 
-                  observe({ SelectedObjectName(session$userData$ServerWorkspaceInfo()$Overview$Object[1]) }) %>%
-                      bindEvent(session$userData$ServerWorkspaceInfo())
+                  observe({ SelectedObjectName(session$userData$SiteWorkspaceInfo()$Overview$Object[1]) }) %>%
+                      bindEvent(session$userData$SiteWorkspaceInfo())
 
-                  observe({ SelectedServerName(names(session$userData$ServerWorkspaceInfo()$Overview)[1]) }) %>%
-                      bindEvent(session$userData$ServerWorkspaceInfo())
+                  observe({ SelectedSiteName(names(session$userData$SiteWorkspaceInfo()$Overview)[1]) }) %>%
+                      bindEvent(session$userData$SiteWorkspaceInfo())
 
                   observe({ PrimarySelectionCriterion("ByObject") }) %>%
                       bindEvent(input$ByObjectButton)
 
-                  observe({ PrimarySelectionCriterion("ByServer") }) %>%
-                      bindEvent(input$ByServerButton)
+                  observe({ PrimarySelectionCriterion("BySite") }) %>%
+                      bindEvent(input$BySiteButton)
 
 
-                  # Reset object and server selections when primary selection criterion changes
-                  observe({ req(session$userData$ServerWorkspaceInfo())
-                            SelectedObjectName(session$userData$ServerWorkspaceInfo()$Overview$All$Object[1])
-                            SelectedServerName("All")
+                  # Reset object and Site selections when primary selection criterion changes
+                  observe({ req(session$userData$SiteWorkspaceInfo())
+                            SelectedObjectName(session$userData$SiteWorkspaceInfo()$Overview$All$Object[1])
+                            SelectedSiteName("All")
                           }) %>%
                         bindEvent(PrimarySelectionCriterion())
 
 
-                  PrimarySelectionData <- reactive({  req(session$userData$ServerWorkspaceInfo())
+                  PrimarySelectionData <- reactive({  req(session$userData$SiteWorkspaceInfo())
                                                       req(PrimarySelectionCriterion())
 
                                                       if (PrimarySelectionCriterion() == "ByObject")
                                                       {
-                                                          PrimarySelectionData <- session$userData$ServerWorkspaceInfo()$Overview$All %>%
+                                                          PrimarySelectionData <- session$userData$SiteWorkspaceInfo()$Overview$All %>%
                                                                                       select(Object, Class)
                                                       }
-                                                      if (PrimarySelectionCriterion() == "ByServer")
+                                                      if (PrimarySelectionCriterion() == "BySite")
                                                       {
-                                                          PrimarySelectionData <- data.frame(ServerName = names(session$userData$ServerWorkspaceInfo()$Overview))
+                                                          PrimarySelectionData <- data.frame(SiteName = names(session$userData$SiteWorkspaceInfo()$Overview))
                                                       }
                                                       return(PrimarySelectionData)
                                                    })
 
 
-                  SecondarySelectionData <- reactive({  req(session$userData$ServerWorkspaceInfo())
+                  SecondarySelectionData <- reactive({  req(session$userData$SiteWorkspaceInfo())
                                                         req(PrimarySelectionCriterion())
                                                         req(SelectedObjectName())
-                                                        req(SelectedServerName())
+                                                        req(SelectedSiteName())
 
                                                         SecondarySelectionData <- NULL
 
                                                         if (PrimarySelectionCriterion() == "ByObject" & !is.null(SelectedObjectName()))
                                                         {
-                                                            SecondarySelectionData <- session$userData$ServerWorkspaceInfo()$Overview %>%
-                                                                                          list_rbind(names_to = "ServerName") %>%
+                                                            SecondarySelectionData <- session$userData$SiteWorkspaceInfo()$Overview %>%
+                                                                                          list_rbind(names_to = "SiteName") %>%
                                                                                           filter(Object == SelectedObjectName()) %>%
-                                                                                          select(ServerName,
+                                                                                          select(SiteName,
                                                                                                  Exists,
                                                                                                  Length,
                                                                                                  RowCount) %>%
                                                                                           ConvertLogicalToIcon()
                                                         }
-                                                        if (PrimarySelectionCriterion() == "ByServer" & !is.null(SelectedServerName()))
+                                                        if (PrimarySelectionCriterion() == "BySite" & !is.null(SelectedSiteName()))
                                                         {
-                                                            SecondarySelectionData <- session$userData$ServerWorkspaceInfo()$Overview[[SelectedServerName()]] %>%
+                                                            SecondarySelectionData <- session$userData$SiteWorkspaceInfo()$Overview[[SelectedSiteName()]] %>%
                                                                                           select(Object,
                                                                                                  Exists,
                                                                                                  Class,
@@ -197,7 +197,7 @@ Mod.ServerExplorer.Server <- function(id)
                                                         return(SecondarySelectionData)
                                                      })
 
-                  output$PrimarySelection <- DT::renderDT({ req(session$userData$ServerWorkspaceInfo())
+                  output$PrimarySelection <- DT::renderDT({ req(session$userData$SiteWorkspaceInfo())
                                                             req(PrimarySelectionData())
 
                                                             DT::datatable(data = PrimarySelectionData(),
@@ -220,7 +220,7 @@ Mod.ServerExplorer.Server <- function(id)
                                                           })
 
 
-                  output$SecondarySelection <- DT::renderDT({ req(session$userData$ServerWorkspaceInfo())
+                  output$SecondarySelection <- DT::renderDT({ req(session$userData$SiteWorkspaceInfo())
                                                               req(SecondarySelectionData())
 
                                                               DT::datatable(data = SecondarySelectionData(),
@@ -244,7 +244,7 @@ Mod.ServerExplorer.Server <- function(id)
                                                             })
 
 
-                  observe({ req(session$userData$ServerWorkspaceInfo())
+                  observe({ req(session$userData$SiteWorkspaceInfo())
                             req(PrimarySelectionCriterion())
                             req(PrimarySelectionData())
 
@@ -256,20 +256,20 @@ Mod.ServerExplorer.Server <- function(id)
                                 # Set selected object name
                                 SelectedObjectName(PrimarySelectionData()$Object[RowIndex])
                             }
-                            if (PrimarySelectionCriterion() == "ByServer")
+                            if (PrimarySelectionCriterion() == "BySite")
                             {
-                                # Set selected server name
-                                SelectedServerName(PrimarySelectionData()$ServerName[RowIndex])
+                                # Set selected Site name
+                                SelectedSiteName(PrimarySelectionData()$SiteName[RowIndex])
                             }
 
                             # Returning name of object selected in table
-                            #session$userData$ServerWorkspaceInfo()$Overview$Object[RowIndex]
+                            #session$userData$SiteWorkspaceInfo()$Overview$Object[RowIndex]
 
                           }) %>%
                       bindEvent(input$PrimarySelection_rows_selected)
 
 
-                  observe({ req(session$userData$ServerWorkspaceInfo())
+                  observe({ req(session$userData$SiteWorkspaceInfo())
                             req(PrimarySelectionCriterion())
                             req(SecondarySelectionData())
 
@@ -278,10 +278,10 @@ Mod.ServerExplorer.Server <- function(id)
 
                             if (PrimarySelectionCriterion() == "ByObject")
                             {
-                                # Set selected server name
-                                SelectedServerName(SecondarySelectionData()$ServerName[RowIndex])
+                                # Set selected Site name
+                                SelectedSiteName(SecondarySelectionData()$SiteName[RowIndex])
                             }
-                            if (PrimarySelectionCriterion() == "ByServer")
+                            if (PrimarySelectionCriterion() == "BySite")
                             {
                                 # Set selected object name
                                 SelectedObjectName(SecondarySelectionData()$Object[RowIndex])
@@ -291,11 +291,11 @@ Mod.ServerExplorer.Server <- function(id)
                       bindEvent(input$SecondarySelection_rows_selected)
 
 
-                  DataObjectDetails <- reactive({ req(session$userData$ServerWorkspaceInfo())
+                  DataObjectDetails <- reactive({ req(session$userData$SiteWorkspaceInfo())
                                                   req(SelectedObjectName())
-                                                  req(SelectedServerName())
+                                                  req(SelectedSiteName())
 
-                                                  Data <- session$userData$ServerWorkspaceInfo()$ObjectDetails[[SelectedServerName()]][[SelectedObjectName()]]
+                                                  Data <- session$userData$SiteWorkspaceInfo()$ObjectDetails[[SelectedSiteName()]][[SelectedObjectName()]]
 
                                                   if ("Feature" %in% names(Data))
                                                   {
@@ -354,11 +354,11 @@ Mod.ServerExplorer.Server <- function(id)
                                                     } else { return(NULL) }
                                                   })
 
-                  DataValues <- reactive({  req(session$userData$ServerWorkspaceInfo())
+                  DataValues <- reactive({  req(session$userData$SiteWorkspaceInfo())
                                             req(SelectedObjectName())
                                             req(SelectedElementName())
 
-                                            session$userData$ServerWorkspaceInfo()$EligibleValues[[SelectedObjectName()]][[SelectedElementName()]] %>%
+                                            session$userData$SiteWorkspaceInfo()$EligibleValues[[SelectedObjectName()]][[SelectedElementName()]] %>%
                                                 { if (!is.null(.)) { select(., Value, Label) } else { NULL } }
                                          })
 

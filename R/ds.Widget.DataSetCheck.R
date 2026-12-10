@@ -28,7 +28,7 @@ ds.Widget.DataSetCheck <- function(#--- Arguments for app itself ---
 {
   # --- For Testing Purposes ---
   # DSConnections <- CCPConnections
-  # ServerWorkspaceInfo <- dsFredaClient::GetServerWorkspaceInfo(DSConnections = DSConnections)
+  # SiteWorkspaceInfo <- dsFredaClient::GetSiteWorkspaceInfo(DSConnections = DSConnections)
 
   # --- Argument Validation ---
   assert_that(is.flag(EndProcessWhenClosingApp),

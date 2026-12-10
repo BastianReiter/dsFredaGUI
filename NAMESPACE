@@ -8,7 +8,7 @@ export(MessageToHtml)
 export(StartFredaApp)
 export(ds.Widget.DataSetCheck)
 export(ds.Widget.RefinementReport)
-export(ds.Widget.ServerExplorer)
+export(ds.Widget.SiteExplorer)
 import(assertthat)
 import(dplyr)
 import(purrr)
@@ -24,8 +24,8 @@ importFrom(dsFredaClient,
   ExportPlot,
   GetEligibleValues,
   GetExplorationData,
-  GetServerOpalDBInfo,
-  GetServerWorkspaceInfo,
+  GetSiteOpalDBInfo,
+  GetSiteWorkspaceInfo,
   MakeBoxPlot,
   MakeColumnPlot,
   MakeFunctionMessage,

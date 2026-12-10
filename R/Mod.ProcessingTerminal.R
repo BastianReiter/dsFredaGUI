@@ -80,34 +80,34 @@ Mod.ProcessingTerminal.Server <- function(id)
                   }
 
 
-                  if (id == "CheckServerRequirements")
+                  if (id == "CheckSiteRequirements")
                   {
                       observe({ # Assign loading behavior
                                 LoadingOn()
                                 on.exit(LoadingOff())
 
-                                # Trigger function CheckServerRequirements() and save returned list
-                                ServerCheck <- SafeDS(dsCCPhosClient::CheckServerRequirements(ServerSpecifications = session$userData$ServerSpecifications(),
+                                # Trigger function CheckSiteRequirements() and save returned list
+                                SiteCheck <- SafeDS(dsCCPhosClient::CheckSiteRequirements(SiteSpecifications = session$userData$SiteSpecifications(),
                                                                                               DSConnections = session$userData$DSConnections()))
 
                                 # In case of error (determined by class of 'SafeDS()' output), break reactive chain and show error notification
-                                if (inherits(ServerCheck, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(SiteCheck, "dsFail")) { ShowDSError(); return(NULL) }
 
                                 # Assign 'Messages' to reactive value ReturnMessages
-                                ReturnMessages(ServerCheck$Messages)
+                                ReturnMessages(SiteCheck$Messages)
 
                                 # Update 'Checkpoints' data frame ...
                                 Checkpoints <- session$userData$Checkpoints() %>%
-                                                    left_join(select(ServerCheck$PackageAvailability, c(ServerName, CheckPackageAvailability)), by = join_by(ServerName)) %>%
-                                                    left_join(ServerCheck$VersionOfdsCCPhos, by = join_by(ServerName)) %>%
-                                                    left_join(select(ServerCheck$FunctionAvailability, c(ServerName, CheckFunctionAvailability)), by = join_by(ServerName)) %>%
-                                                    left_join(select(ServerCheck$OpalTableAvailability, c(ServerName, CheckOpalTableAvailability)), by = join_by(ServerName))
+                                                    left_join(select(SiteCheck$PackageAvailability, c(SiteName, CheckPackageAvailability)), by = join_by(SiteName)) %>%
+                                                    left_join(SiteCheck$VersionOfdsCCPhos, by = join_by(SiteName)) %>%
+                                                    left_join(select(SiteCheck$FunctionAvailability, c(SiteName, CheckFunctionAvailability)), by = join_by(SiteName)) %>%
+                                                    left_join(select(SiteCheck$OpalTableAvailability, c(SiteName, CheckOpalTableAvailability)), by = join_by(SiteName))
 
                                 # ... and reassign it to session$userData object
                                 session$userData$Checkpoints(Checkpoints)
 
-                                # Trigger function GetServerOpalDBInfo() and assign return (data.frame) to reactive value ServerOpalDBInfo in session$userData
-                                session$userData$ServerOpalDBInfo(ServerCheck$OpalTableAvailability)
+                                # Trigger function GetSiteOpalDBInfo() and assign return (data.frame) to reactive value SiteOpalDBInfo in session$userData
+                                session$userData$SiteOpalDBInfo(SiteCheck$OpalTableAvailability)
 
                                 # Set reactive value 'Complete' TRUE
                                 Complete(TRUE)
@@ -124,7 +124,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                 on.exit(LoadingOff())
 
                                 # Trigger function LoadSourceDataSet()
-                                Messages <- SafeDS(dsCCPhosClient::CCP.LoadSourceDataSet(ServerSpecifications = session$userData$ServerSpecifications(),
+                                Messages <- SafeDS(dsCCPhosClient::CCP.LoadSourceDataSet(SiteSpecifications = session$userData$SiteSpecifications(),
                                                                                       RunAssignmentChecks = TRUE,
                                                                                       DSConnections = session$userData$DSConnections()))
 
@@ -145,12 +145,12 @@ Mod.ProcessingTerminal.Server <- function(id)
                                 # Assign to session$userData object
                                 session$userData$SDSCheckData(SDSCheckData)
 
-                                # Trigger function GetServerWorkspaceInfo()...
-                                InfoData <- SafeDS(dsFredaClient::GetServerWorkspaceInfo(DSConnections = session$userData$DSConnections()))
+                                # Trigger function GetSiteWorkspaceInfo()...
+                                InfoData <- SafeDS(dsFredaClient::GetSiteWorkspaceInfo(DSConnections = session$userData$DSConnections()))
                                 # ... handle possible error ...
                                 if (inherits(InfoData, "dsFail")) { ShowDSError(); return(NULL) }
-                                # ... and assign return (data.frame) to reactive value ServerWorkspaceInfo in session$userData
-                                session$userData$ServerWorkspaceInfo(InfoData)
+                                # ... and assign return (data.frame) to reactive value SiteWorkspaceInfo in session$userData
+                                session$userData$SiteWorkspaceInfo(InfoData)
 
                                 # Set reactive value Complete TRUE
                                 Complete(TRUE)
@@ -192,17 +192,17 @@ Mod.ProcessingTerminal.Server <- function(id)
 
                                 # Update 'Checkpoints' data frame ...
                                 Checkpoints <- session$userData$Checkpoints() %>%
-                                                    left_join(Refinement$Refinement.Completion, by = join_by(ServerName))
+                                                    left_join(Refinement$Refinement.Completion, by = join_by(SiteName))
 
                                 # # ... and reassign it to session$userData object
                                 session$userData$Checkpoints(Checkpoints)
 
-                                # Trigger function GetServerWorkspaceInfo() and assign return to reactive value ServerWorkspaceInfo in session$userData
-                                InfoData <- SafeDS(dsFredaClient::GetServerWorkspaceInfo(DSConnections = session$userData$DSConnections()))
+                                # Trigger function GetSiteWorkspaceInfo() and assign return to reactive value SiteWorkspaceInfo in session$userData
+                                InfoData <- SafeDS(dsFredaClient::GetSiteWorkspaceInfo(DSConnections = session$userData$DSConnections()))
                                 # ... handle possible error ...
                                 if (inherits(InfoData, "dsFail")) { ShowDSError(); return(NULL) }
-                                # ... and assign return (data.frame) to reactive value ServerWorkspaceInfo in session$userData
-                                session$userData$ServerWorkspaceInfo(InfoData)
+                                # ... and assign return (data.frame) to reactive value SiteWorkspaceInfo in session$userData
+                                session$userData$SiteWorkspaceInfo(InfoData)
 
                                 # Trigger function ds.GetRefinementReport() and assign return to reactive value 'RefinementReport' in session$userData
                                 RefinementReport <- SafeDS(dsFredaClient::ds.GetRefinementReport(Module = "CCP",
@@ -251,17 +251,17 @@ Mod.ProcessingTerminal.Server <- function(id)
 
                                 # Update 'Checkpoints' data frame ...
                                 Checkpoints <- session$userData$Checkpoints() %>%
-                                                    left_join(Enrichment$EnrichmentCompletionCheck, by = join_by(ServerName))
+                                                    left_join(Enrichment$EnrichmentCompletionCheck, by = join_by(SiteName))
 
                                 # # ... and reassign it to session$userData object
                                 session$userData$Checkpoints(Checkpoints)
 
-                                # Trigger function GetServerWorkspaceInfo() and assign return to reactive value ServerWorkspaceInfo in session$userData
-                                InfoData <- SafeDS(dsFredaClient::GetServerWorkspaceInfo(DSConnections = session$userData$DSConnections()))
+                                # Trigger function GetSiteWorkspaceInfo() and assign return to reactive value SiteWorkspaceInfo in session$userData
+                                InfoData <- SafeDS(dsFredaClient::GetSiteWorkspaceInfo(DSConnections = session$userData$DSConnections()))
                                 # ... handle possible error ...
                                 if (inherits(InfoData, "dsFail")) { ShowDSError(); return(NULL) }
-                                # ... and assign return (data.frame) to reactive value ServerWorkspaceInfo in session$userData
-                                session$userData$ServerWorkspaceInfo(InfoData)
+                                # ... and assign return (data.frame) to reactive value SiteWorkspaceInfo in session$userData
+                                session$userData$SiteWorkspaceInfo(InfoData)
 
                                 # Set reactive value Complete TRUE
                                 Complete(TRUE)

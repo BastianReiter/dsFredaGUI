@@ -71,7 +71,7 @@ Mod.Checkpoints.Server <- function(id)
                                                            {
                                                                DataFrameToHtmlTable(DataFrame = session$userData$Checkpoints(),
                                                                                     ColContentHorizontalAlign = "center",
-                                                                                    ColumnLabels = c(ServerName = "Server",
+                                                                                    ColumnLabels = c(SiteName = "Site",
                                                                                                      dsCCPhosVersion = "dsCCPhos"),
                                                                                     ColumnIcons = c(CheckConnection = "wifi",
                                                                                                     CheckPackageAvailability = "box",

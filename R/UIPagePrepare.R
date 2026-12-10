@@ -32,7 +32,7 @@ UIPagePrepare <- function()
                                    align-content: center;",
 
                           uiOutput("Step_Connect"),
-                          uiOutput("Step_CheckServerRequirements"),
+                          uiOutput("Step_CheckSiteRequirements"),
                           uiOutput("Step_LoadData"),
                           uiOutput("Step_RefineData"),
                           uiOutput("Step_EnrichData")),
@@ -41,9 +41,9 @@ UIPagePrepare <- function()
                           style = "height: 100%;
                                    padding: 0 1em 0 2em;",
 
-                          shinyjs::hidden(div(id = "Terminal_CheckServerRequirements",
-                                              Mod.ProcessingTerminal.UI("CheckServerRequirements",
-                                                                       ButtonLabel = "Check server requirements"))),
+                          shinyjs::hidden(div(id = "Terminal_CheckSiteRequirements",
+                                              Mod.ProcessingTerminal.UI("CheckSiteRequirements",
+                                                                       ButtonLabel = "Check Site requirements"))),
 
                           shinyjs::hidden(div(id = "Terminal_LoadData",
                                               Mod.ProcessingTerminal.UI("LoadData",
@@ -110,7 +110,7 @@ UIPagePrepare <- function()
                            overflow: auto;
                            margin: 0;",
 
-                  Mod.ServerOpalDBMonitor.UI("ServerOpalDBMonitor")))),
+                  Mod.SiteOpalDBMonitor.UI("SiteOpalDBMonitor")))),
 
 
       #-----------------------------------------------------------------------
@@ -123,7 +123,7 @@ UIPagePrepare <- function()
 
           div(class = "active title AccordionHeader",
               shiny.semantic::icon(class = "dropdown"),
-              "Server R Session Workspace"),
+              "Site R Session Workspace"),
 
           div(class = "active content",
 
@@ -131,7 +131,7 @@ UIPagePrepare <- function()
                            # overflow: auto;
                            # margin: 0;",
 
-                  Mod.ServerExplorer.UI("Prepare-ServerExplorer")))),
+                  Mod.SiteExplorer.UI("Prepare-SiteExplorer")))),
 
 
       #-----------------------------------------------------------------------

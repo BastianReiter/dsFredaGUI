@@ -4,7 +4,7 @@
 #' Launch Shiny app
 #'
 #' @param DSConnections \code{list} of \code{DSConnection} objects
-#' @param ServerSpecifications \code{data.frame}
+#' @param SiteSpecifications \code{data.frame}
 #' @param TestData \code{list} - Optional test data
 #' @param SDSCheckData \code{list} - Optional SDSCheck data
 #' @param RefinementReport \code{list} - Optional RefinementReport data
@@ -20,8 +20,8 @@ StartFredaApp <- function(#--- Arguments for app itself ---
                            EDSCheckData = NULL,
                            RefinementReport = NULL,
                            DSConnections = NULL,
-                           ServerSpecifications = NULL,
-                           ServerWorkspaceInfo = NULL,
+                           SiteSpecifications = NULL,
+                           SiteWorkspaceInfo = NULL,
                            #--- Arguments for app wrapper ---
                            EndProcessWhenClosingApp = TRUE,
                            RunAutonomously = FALSE,
@@ -48,8 +48,8 @@ StartFredaApp <- function(#--- Arguments for app itself ---
                                                    EDSCheckData = EDSCheckData,
                                                    RefinementReport = RefinementReport,
                                                    DSConnections = DSConnections,
-                                                   ServerSpecifications = ServerSpecifications,
-                                                   ServerWorkspaceInfo = ServerWorkspaceInfo))
+                                                   SiteSpecifications = SiteSpecifications,
+                                                   SiteWorkspaceInfo = SiteWorkspaceInfo))
   }
 
   # Either use FredaGUI::RunAutonomousApp() to run the app in a separate background process or run it in the hosting session
