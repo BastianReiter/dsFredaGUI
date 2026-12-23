@@ -17,17 +17,17 @@
 #' @author Bastian Reiter
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ds.Widget.SiteExplorer <- function(#--- Arguments for app itself ---
-                                     SiteSpecifications = NULL,
-                                     SiteWorkspaceInfo = NULL,
-                                     ExplorationData = NULL,
-                                     DSConnections = NULL,
-                                     #--- Arguments for app wrapper ---
-                                     EnableLiveConnection = FALSE,
-                                     EndProcessWhenClosingApp = TRUE,
-                                     RunAutonomously = FALSE,
-                                     RunInViewer = FALSE,
-                                     UseVirtualConnections = FALSE,
-                                     ...)
+                                   SiteSpecifications = NULL,
+                                   SiteWorkspaceInfo = NULL,
+                                   ExplorationData = NULL,
+                                   DSConnections = NULL,
+                                   #--- Arguments for app wrapper ---
+                                   EnableLiveConnection = FALSE,
+                                   EndProcessWhenClosingApp = TRUE,
+                                   RunAutonomously = FALSE,
+                                   RunInViewer = FALSE,
+                                   UseVirtualConnections = FALSE,
+                                   ...)
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 {
   # --- For Testing Purposes ---
@@ -128,7 +128,7 @@ ds.Widget.SiteExplorer <- function(#--- Arguments for app itself ---
                                 }
 
           # Call Widget frame module and pass widget-specific server logic
-          Mod.Widget.Server(id = "ServerExplorerWidget",
+          Mod.Widget.Server(id = "SiteExplorerWidget",
                             WidgetServerLogic)
 
           #---------------------------------------------------------------------

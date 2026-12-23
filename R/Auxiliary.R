@@ -212,9 +212,19 @@ SafeDS <- function(Expression)
 #' ShowDSError
 #' @noRd
 #-------------------------------------------------------------------------------
-ShowDSError <- function()
+ShowDSError <- function(msg = NULL)
 {
-  showNotification(ui = "Server temporarily unavailable (Bad Gateway). Please repeat the action.",
+  if (is.null(msg)) { msg <- "Unknown error!"}
+
+  if (str_detect(msg, "datashield.errors"))
+  {
+      try({
+        ErrorMessages <- DSI::datashield.errors()
+        msg <- paste0("DataSHIELD errors --- ", paste0(names(ErrorMessages), ": ", unlist(DSI::datashield.errors()), collapse = " | "))
+      })
+  }
+
+  showNotification(ui = msg,
                    duration = NULL,
                    type = "error")
 }

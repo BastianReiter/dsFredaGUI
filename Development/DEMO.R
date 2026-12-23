@@ -20,7 +20,7 @@ options(datashield.errors.print = TRUE)
 # Optional: Start FredaApp
 #===============================================================================
 
-TestData <- readRDS("../dsCCPhos/Development/Data/TestData/CCPTestData.rds")
+TestData <- readRDS("../Data/CCP/CCPTestData2026.rds")
 
 StartFredaApp(TestData = TestData,
               RunAutonomously = FALSE)
@@ -33,16 +33,16 @@ StartFredaApp(TestData = TestData,
 # Establish Connections to virtual servers using dsCCPhosClient::ConnectToVirtualCCP()
 #===============================================================================
 
-CCPConnections <- ConnectToVirtualCCP(CCPTestData = readRDS("../dsCCPhos/Development/Data/TestData/CCPTestData.rds"),
-                                      NumberOfServers = 3,
-                                      NumberOfPatientsPerServer = 1000,
+CCPConnections <- ConnectToVirtualCCP(CCPData = readRDS("../Data/CCP/CCPTestData2026.rds"),
+                                      NumberOfSites = 3,
+                                      NumberOfPatientsPerSite = 1000,
                                       AddedDsPackages = "dsTidyverse")
 
 #===============================================================================
 # Load Source Data Set (SDS) from Opal data base to R sessions on servers
 #===============================================================================
 
-CCP.LoadSourceDataSet(ServerSpecifications = NULL)
+CCP.LoadSourceDataSet(SiteSpecifications = NULL)
 
 
 #===============================================================================
@@ -71,7 +71,7 @@ SDSTableCheck <- dsFredaClient::ds.GetDataSetCheck(DataSetName = "CCP.SourceData
 
 # Transform Source Data Set (SDS) into Refined Data Set (RDS) (using default settings)
 ds.RefineData(SourceDataSetName = "CCP.SourceDataSet",
-              Module = "CCP",
+              FREDAModulePointer = "dsCCPhos::FREDAModule.CCP",
               OutputName = "CCP.RefinementOutput")
 
 RDSTableCheck <- ds.GetDataSetCheck(DataSetName = "CCP.RefinedDataSet",
@@ -105,9 +105,6 @@ EDSTableCheck <- ds.GetDataSetCheck(DataSetName = "CCP.EnrichedDataSet",
 # - Using dsCCPhosClient::GetServerWorkspaceInfo() and dsCCPhosClient::ds.GetObjectMetaData()
 #-------------------------------------------------------------------------------
 
-# Collect comprehensive information about all workspace objects
-ServerWorkspaceInfo <- GetServerWorkspaceInfo()
-
 
 Exploration <-dsFredaClient::GetExplorationData(OrderList = list(CCP.EDS.Diagnosis = c("ICD10Code",
                                                                                        "ICDOTopographyCode",
@@ -128,11 +125,12 @@ Exploration <-dsFredaClient::GetExplorationData(OrderList = list(CCP.EDS.Diagnos
                                                                                      "CountDiagnoses")))
 
 
-Widget.ServerExplorer(ServerWorkspaceInfo = ServerWorkspaceInfo,
-                      ExplorationData = Exploration,
-                      EnableLiveConnection = FALSE,
-                      RunAutonomously = FALSE,
-                      UseVirtualConnections = FALSE)
+ds.Widget.SiteExplorer(SiteWorkspaceInfo = GetSiteWorkspaceInfo(),
+                       #ExplorationData = Exploration,
+                       EnableLiveConnection = FALSE,
+                       RunAutonomously = FALSE,
+                       UseVirtualConnections = FALSE)
+
 
 
 #===============================================================================
