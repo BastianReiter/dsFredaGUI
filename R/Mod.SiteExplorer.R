@@ -122,7 +122,7 @@ Mod.SiteExplorer.Server <- function(id)
                             # Trigger function GetSiteWorkspaceInfo() and assign return to reactive value SiteWorkspaceInfo in session$userData
                             InfoData <- SafeDS(dsFredaClient::GetSiteWorkspaceInfo(DSConnections = session$userData$DSConnections()))
                             # ... handle possible errors ...
-                            if (inherits(InfoData, "dsFail")) { ShowDSError(); return(NULL) }
+                            if (inherits(InfoData, "dsFail")) { ShowDSError(InfoData$msg); return(NULL) }
                             # ... and assign return (data.frame) to reactive value SiteWorkspaceInfo in session$userData
                             session$userData$SiteWorkspaceInfo(InfoData)
 

@@ -91,7 +91,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                                                                               DSConnections = session$userData$DSConnections()))
 
                                 # In case of error (determined by class of 'SafeDS()' output), break reactive chain and show error notification
-                                if (inherits(SiteCheck, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(SiteCheck, "dsFail")) { ShowDSError(SiteCheck$msg); return(NULL) }
 
                                 # Assign 'Messages' to reactive value ReturnMessages
                                 ReturnMessages(SiteCheck$Messages)
@@ -129,7 +129,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                                                                       DSConnections = session$userData$DSConnections()))
 
                                 # In case of error (determined by class of 'SafeDS()' output), break reactive chain and show error notification
-                                if (inherits(Messages, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(Messages, "dsFail")) { ShowDSError(Messages$msg); return(NULL) }
 
                                 # Assign messages to reactive value
                                 ReturnMessages(Messages)
@@ -140,7 +140,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                                                                          Stage = "Source",
                                                                                          DSConnections = session$userData$DSConnections()))
 
-                                if (inherits(SDSCheckData, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(SDSCheckData, "dsFail")) { ShowDSError(SDSCheckData$msg); return(NULL) }
 
                                 # Assign to session$userData object
                                 session$userData$SDSCheckData(SDSCheckData)
@@ -148,7 +148,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                 # Trigger function GetSiteWorkspaceInfo()...
                                 InfoData <- SafeDS(dsFredaClient::GetSiteWorkspaceInfo(DSConnections = session$userData$DSConnections()))
                                 # ... handle possible error ...
-                                if (inherits(InfoData, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(InfoData, "dsFail")) { ShowDSError(InfoData$msg); return(NULL) }
                                 # ... and assign return (data.frame) to reactive value SiteWorkspaceInfo in session$userData
                                 session$userData$SiteWorkspaceInfo(InfoData)
 
@@ -174,7 +174,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                                                                 RunAssignmentChecks = FALSE,
                                                                                 DSConnections = session$userData$DSConnections()))
 
-                                if (inherits(Refinement, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(Refinement, "dsFail")) { ShowDSError(Refinement$msg); return(NULL) }
 
                                 # Assign returned messages (concatenated lists) to reactive value ReturnMessages
                                 ReturnMessages(Refinement$Messages)
@@ -185,7 +185,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                                                                          Stage = "Refined",
                                                                                          DSConnections = session$userData$DSConnections()))
 
-                                if (inherits(RDSCheckData, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(RDSCheckData, "dsFail")) { ShowDSError(RDSCheckData$msg); return(NULL) }
 
                                 # Assign to session$userData object
                                 session$userData$RDSCheckData(RDSCheckData)
@@ -200,7 +200,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                 # Trigger function GetSiteWorkspaceInfo() and assign return to reactive value SiteWorkspaceInfo in session$userData
                                 InfoData <- SafeDS(dsFredaClient::GetSiteWorkspaceInfo(DSConnections = session$userData$DSConnections()))
                                 # ... handle possible error ...
-                                if (inherits(InfoData, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(InfoData, "dsFail")) { ShowDSError(InfoData$msg); return(NULL) }
                                 # ... and assign return (data.frame) to reactive value SiteWorkspaceInfo in session$userData
                                 session$userData$SiteWorkspaceInfo(InfoData)
 
@@ -208,7 +208,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                 RefinementReport <- SafeDS(dsFredaClient::ds.GetRefinementReport(Module = "CCP",
                                                                                              DSConnections = session$userData$DSConnections()))
                                 # ... handle possible errors ...
-                                if (inherits(RefinementReport, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(RefinementReport, "dsFail")) { ShowDSError(RefinementReport$msg); return(NULL) }
                                 # ... and assign return to reactive value in session$userData
                                 session$userData$RefinementReport(RefinementReport)
 
@@ -233,7 +233,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                                                                           RunAssignmentChecks = FALSE,
                                                                                           DSConnections = session$userData$DSConnections()))
 
-                                if (inherits(Enrichment, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(Enrichment, "dsFail")) { ShowDSError(Enrichment$msg); return(NULL) }
 
                                 # Assign returned messages (concatenated lists) to reactive value ReturnMessages
                                 ReturnMessages(Enrichment$Messages)
@@ -244,7 +244,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                                                                          Stage = "Enriched",
                                                                                          DSConnections = session$userData$DSConnections()))
 
-                                if (inherits(EDSCheckData, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(EDSCheckData, "dsFail")) { ShowDSError(EDSCheckData$msg); return(NULL) }
 
                                 # Assign to session$userData object
                                 session$userData$EDSCheckData(EDSCheckData)
@@ -259,7 +259,7 @@ Mod.ProcessingTerminal.Server <- function(id)
                                 # Trigger function GetSiteWorkspaceInfo() and assign return to reactive value SiteWorkspaceInfo in session$userData
                                 InfoData <- SafeDS(dsFredaClient::GetSiteWorkspaceInfo(DSConnections = session$userData$DSConnections()))
                                 # ... handle possible error ...
-                                if (inherits(InfoData, "dsFail")) { ShowDSError(); return(NULL) }
+                                if (inherits(InfoData, "dsFail")) { ShowDSError(InfoData$msg); return(NULL) }
                                 # ... and assign return (data.frame) to reactive value SiteWorkspaceInfo in session$userData
                                 session$userData$SiteWorkspaceInfo(InfoData)
 

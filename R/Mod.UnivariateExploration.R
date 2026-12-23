@@ -217,7 +217,7 @@ Mod.UnivariateExploration.Server <- function(id,
                                                                                                        DSConnections = session$userData$DSConnections()))
 
                                                           # Handle possible DataSHIELD error ...
-                                                          if (inherits(TableMetaData, "dsFail")) { ShowDSError(); return(NULL) }
+                                                          if (inherits(TableMetaData, "dsFail")) { ShowDSError(TableMetaData$msg); return(NULL) }
 
                                                           # Check if selected object is a tibble / data.frame. If not, return NULL,
                                                           if (TableMetaData$FirstEligible$Class == "data.frame")
@@ -228,7 +228,7 @@ Mod.UnivariateExploration.Server <- function(id,
                                                                                                                              DSConnections = session$userData$DSConnections()))
 
                                                               # Handle possible DataSHIELD error ...
-                                                              if (inherits(CurrentExplorationData, "dsFail")) { ShowDSError(); return(NULL) }
+                                                              if (inherits(CurrentExplorationData, "dsFail")) { ShowDSError(CurrentExplorationData$msg); return(NULL) }
                                                           }
                                                         }
 
